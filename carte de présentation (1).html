@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte de Présentation - Shekinah Ngoyi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Réinitialisation et styles de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #bccee9 0%, #93a3bd 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        /* Titre principal */
+        .main-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2c3e50;
+            font-size: 2.5rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .main-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #3f4c56, #684c55);
+            border-radius: 2px;
+        }
+        
+        /* Carte principale */
+        .card-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(50, 50, 93, 0.1), 0 5px 15px rgba(0, 0, 0, 0.07);
+            width: 100%;
+            max-width: 400px;
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        
+        .profile-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(50, 50, 93, 0.15), 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* En-tête de la carte */
+        .card-header {
+            background: linear-gradient(to right, #3498db, #E1306C);
+            padding: 30px 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #405DE6, #E1306C, #FFDC80);
+        }
+        
+        /* Image de profil */
+        .profile-img-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+        }
+        
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            object-fit: cover;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Style de secours si la photo ne charge pas */
+        .profile-img::after {
+            content: 'SHEKINEH';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, #3498db, #E1306C);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+            border-radius: 50%;
+            opacity: 0;
+        }
+        
+        .profile-img.error::after {
+            opacity: 1;
+        }
+        
+        .profile-name {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+        
+        .profile-title {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+        
+        /* Corps de la carte */
+        .card-body {
+            padding: 30px;
+        }
+        
+        .info-section {
+            margin-bottom: 25px;
+        }
+        
+        .info-title {
+            font-size: 1rem;
+            color: #7f8c8d;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .info-title i {
+            color: #3498db;
+        }
+        
+        .info-content {
+            font-size: 1.1rem;
+            color: #2c3e50;
+            font-weight: 500;
+            padding-left: 26px;
+        }
+        
+        .filiere {
+            color: #E1306C;
+            font-weight: 600;
+        }
+        
+        /* Informations de contact rapides */
+        .quick-contact {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 4px solid #3498db;
+        }
+        
+        .quick-contact p {
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+        
+        .quick-contact i {
+            color: #E1306C;
+            width: 20px;
+        }
+        
+        /* Bouton de contact */
+        .contact-btn {
+            background: linear-gradient(to right, #3498db, #E1306C);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 25px auto 0;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .contact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
+            background: linear-gradient(to right, #2980b9, #C13584);
+        }
+        
+        .contact-btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Fenêtre modale des contacts */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .contact-modal {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 450px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            transform: translateY(30px);
+            transition: transform 0.4s ease;
+            position: relative;
+        }
+        
+        .modal-overlay.active .contact-modal {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .modal-header h3 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .modal-header p {
+            color: #7f8c8d;
+            font-size: 1rem;
+        }
+        
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+        
+        .contact-link:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+        }
+        
+        .email .contact-icon {
+            background: #e74c3c;
+        }
+        
+        .phone .contact-icon {
+            background: #3498db;
+        }
+        
+        .whatsapp .contact-icon {
+            background: #25D366;
+        }
+        
+        .instagram .contact-icon {
+            background: linear-gradient(45deg, #405DE6, #E1306C, #FFDC80);
+        }
+        
+        .github .contact-icon {
+            background: #333;
+        }
+        
+        .contact-text {
+            flex-grow: 1;
+        }
+        
+        .close-btn {
+            background: #E1306C;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 200px;
+        }
+        
+        .close-btn:hover {
+            background: #C13584;
+            transform: translateY(-2px);
+        }
+        
+        /* Compétences */
+        .skills-section {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .skills-title {
+            font-size: 1rem;
+            color: #7f8c8d;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .skill-tag {
+            background: #f0f8ff;
+            color: #3498db;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid #d6eaf8;
+        }
+        
+        .skill-tag:nth-child(2) {
+            background: #fff0f5;
+            color: #E1306C;
+            border: 1px solid #fad7e6;
+        }
+        
+        .skill-tag:nth-child(3) {
+            background: #f0fff4;
+            color: #27ae60;
+            border: 1px solid #d4efdf;
+        }
+        
+        .skill-tag:nth-child(4) {
+            background: #fff8e1;
+            color: #f39c12;
+            border: 1px solid #fdebd0;
+        }
+        
+        /* Pied de page */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            padding: 20px;
+        }
+        
+        .footer a {
+            color: #E1306C;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        /* Style Instagram */
+        .instagram-badge {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(45deg, #405DE6, #E1306C, #FFDC80);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .card-container {
+                gap: 30px;
+            }
+            
+            .profile-card {
+                max-width: 100%;
+            }
+            
+            .contact-modal {
+                padding: 30px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 1.7rem;
+            }
+            
+            .profile-name {
+                font-size: 1.5rem;
+            }
+            
+            .card-body {
+                padding: 25px 20px;
+            }
+            
+            .contact-link {
+                padding: 12px 15px;
+            }
+            
+            .instagram-badge {
+                font-size: 0.7rem;
+                padding: 4px 12px;
+            }
+        }
+        
+        /* Animation d'entrée */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .profile-card, .main-title {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        /* Animation pour le badge Instagram */
+        @keyframes instagramPulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(225, 48, 108, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(225, 48, 108, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(225, 48, 108, 0);
+            }
+        }
+        
+        .instagram .contact-icon {
+            animation: instagramPulse 2s infinite;
+        }
+        
+        /* Instructions pour la photo */
+        .photo-instructions {
+            background: #fff8e1;
+            border: 1px dashed #f39c12;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            max-width: 400px;
+            text-align: left;
+        }
+        
+        .photo-instructions h4 {
+            color: #e67e22;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .photo-instructions ul {
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .photo-instructions li {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="main-title">Carte de Présentation Étudiant</h1>
+        
+        <div class="card-container">
+            <div class="profile-card">
+                <div class="card-header">
+                    <div class="profile-img-container">
+                        <!-- VOTRE PHOTO PERSONNELLE -->
+                        <img src="photo de shekinah.jpg" alt="Photo de Shekinah Ngoyi" class="profile-img" onerror="this.classList.add('error')">
+                    </div>
+                    <h2 class="profile-name">NGOYI NGOYI SHEKINEH</h2>
+                    <p class="profile-title">Étudiant en Science Informatique</p>
+                    <div class="instagram-badge">
+                        <i class="fab fa-instagram" style="margin-right: 5px;"></i>
+                        @shekiboy19
+                    </div>
+                </div>
+                
+                <div class="card-body">
+                    <div class="info-section">
+                        <div class="info-title">
+                            <i class="fas fa-user-graduate"></i>
+                            <span>Informations académiques</span>
+                        </div>
+                        <div class="info-content">
+                            <p><strong>Filière :</strong> <span class="filiere">Science Informatique</span></p>
+                            <p><strong>Niveau :</strong> Licence 3</p>
+                            <p><strong>Spécialité :</strong> Développement Web & Mobile</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-section">
+                        <div class="info-title">
+                            <i class="fas fa-info-circle"></i>
+                            <span>À propos</span>
+                        </div>
+                        <div class="info-content">
+                            <p>Passionné par les nouvelles technologies, le développement web et le design d'interfaces. Je partage mes projets et découvertes sur Instagram.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact rapide -->
+                    <div class="quick-contact">
+                        <p><i class="fas fa-envelope"></i> <strong>Email :</strong> ngoyishengoyishekinah19@gmail.com</p>
+                        <p><i class="fas fa-phone"></i> <strong>Tél 1 :</strong> 0975813868</p>
+                        <p><i class="fas fa-phone"></i> <strong>Tél 2 :</strong> 0824331703</p>
+                        <p><i class="fab fa-instagram"></i> <strong>Instagram :</strong> @shekiboy19</p>
+                    </div>
+                    
+                    <div class="skills-section">
+                        <div class="skills-title">
+                            <i class="fas fa-code"></i>
+                            <span>Compétences</span>
+                        </div>
+                        <div class="skills-container">
+                            <div class="skill-tag">HTML/CSS</div>
+                            <div class="skill-tag">JavaScript</div>
+                            <div class="skill-tag">Python</div>
+                            <div class="skill-tag">UI/UX Design</div>
+                        </div>
+                    </div>
+                    
+                    <button class="contact-btn" id="contactBtn">
+                        <i class="fas fa-paper-plane"></i>
+                        Me contacter
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Instructions pour la photo -->
+        <div class="photo-instructions">
+            <h4><i class="fas fa-info-circle"></i> Votre carte est prête !</h4>
+            <p>Vos informations de contact ont été ajoutées :</p>
+            <ul>
+                <li><strong>Email :</strong> ngoyishengoyishekinah19@gmail.com</li>
+                <li><strong>Téléphone 1 :</strong> 0975813868</li>
+                <li><strong>Téléphone 2 :</strong> 0824331703</li>
+                <li><strong>Instagram :</strong> @shekiboy19</li>
+            </ul>
+            <p style="font-size: 0.85rem; color: #27ae60; font-weight: bold;">
+                <i class="fas fa-check-circle"></i> Toutes vos informations sont correctement intégrées !
+            </p>
+        </div>
+        
+        <!-- Fenêtre modale de contact -->
+        <div class="modal-overlay" id="contactModal">
+            <div class="contact-modal">
+                <div class="modal-header">
+                    <h3>Contactez-moi</h3>
+                    <p>N'hésitez pas à me contacter via l'un des moyens ci-dessous</p>
+                </div>
+                
+                <div class="contact-links">
+                    <a href="mailto:ngoyishengoyishekinah19@gmail.com" class="contact-link email">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">
+                            <strong>Email personnel</strong>
+                            <span>ngoyishengoyishekinah19@gmail.com</span>
+                        </div>
+                        <i class="fas fa-external-link-alt"></i>
+                    </a>
+                    
+                    <a href="tel:+243975813868" class="contact-link phone">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-text">
+                            <strong>Téléphone principal</strong>
+                            <span>0975 813 868</span>
+                        </div>
+                        <i class="fas fa-external-link-alt"></i>
+                    </a>
+                    
+                    <a href="tel:+243824331703" class="contact-link phone">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-text">
+                            <strong>Téléphone secondaire</strong>
+                            <span>0824 331 703</span>
+                        </div>
+                        <i class="fas fa-external-link-alt"></i>
+                    </a>
+                    
+                    <a href="https://wa.me/243975813868" target="_blank" class="contact-link whatsapp">
+                        <div class="contact-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contact-text">
+                            <strong>WhatsApp</strong>
+                            <span>0975 813 868</span>
+                        </div>
+                        <i class="fas fa-external-link-alt"></i>
+                    </a>
+                    
+                    <a href="https://instagram.com/shekiboy19" target="_blank" class="contact-link instagram">
+                        <div class="contact-icon">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div class="contact-text">
+                            <strong>Instagram</strong>
+                            <span>@shekiboy19</span>
+                        </div>
+                        <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+                
+                <button class="close-btn" id="closeModalBtn">
+                    <i class="fas fa-times"></i>
+                    Fermer
+                </button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2023 Carte de Présentation | <strong>NGOYI NGOYI SHEKINEH</strong></p>
+            <p>Email : ngoyishengoyishekinah19@gmail.com | Tél : 0975 813 868 / 0824 331 703</p>
+            <p>Instagram : <a href="https://instagram.com/shekiboy19" target="_blank">@shekiboy19</a></p>
+        </div>
+    </div>
+    
+    <script>
+        // Gestion de la fenêtre modale de contact
+        const contactBtn = document.getElementById('contactBtn');
+        const contactModal = document.getElementById('contactModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        
+        // Ouvrir la fenêtre modale
+        contactBtn.addEventListener('click', () => {
+            contactModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        // Fermer la fenêtre modale
+        closeModalBtn.addEventListener('click', () => {
+            contactModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Fermer la fenêtre modale en cliquant en dehors
+        contactModal.addEventListener('click', (e) => {
+            if (e.target === contactModal) {
+                contactModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Fermer la fenêtre modale avec la touche Échap
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && contactModal.classList.contains('active')) {
+                contactModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Animation d'entrée des éléments de contact
+        const contactLinks = document.querySelectorAll('.contact-link');
+        contactLinks.forEach((link, index) => {
+            link.style.animationDelay = `${index * 0.1}s`;
+        });
+        
+        // Effet spécial pour le lien Instagram
+        const instagramLink = document.querySelector('.instagram');
+        if (instagramLink) {
+            instagramLink.addEventListener('mouseenter', () => {
+                const icon = instagramLink.querySelector('.contact-icon');
+                icon.style.transform = 'scale(1.1)';
+            });
+            
+            instagramLink.addEventListener('mouseleave', () => {
+                const icon = instagramLink.querySelector('.contact-icon');
+                icon.style.transform = 'scale(1)';
+            });
+        }
+        
+        // Vérification du chargement de la photo
+        const profileImg = document.querySelector('.profile-img');
+        profileImg.addEventListener('load', function() {
+            console.log('Photo chargée avec succès !');
+        });
+        
+        profileImg.addEventListener('error', function() {
+            console.log('Erreur de chargement de la photo. Vérifiez le chemin et le nom du fichier.');
+        });
+        
+        // Fonction pour copier les informations de contact
+        function setupCopyButtons() {
+            // Sélectionner les éléments avec des informations de contact
+            const contactInfo = document.querySelectorAll('.quick-contact p');
+            
+            contactInfo.forEach(info => {
+                info.style.cursor = 'pointer';
+                info.title = 'Cliquer pour copier';
+                
+                info.addEventListener('click', function() {
+                    const textToCopy = this.innerText.replace(/\s+/g, ' ').trim();
+                    
+                    // Copier dans le presse-papier
+                    navigator.clipboard.writeText(textToCopy).then(() => {
+                        // Afficher un message temporaire
+                        const originalText = this.innerHTML;
+                        this.innerHTML = '<i class="fas fa-check" style="color: #27ae60;"></i> Copié !';
+                        this.style.color = '#27ae60';
+                        
+                        setTimeout(() => {
+                            this.innerHTML = originalText;
+                            this.style.color = '';
+                        }, 1500);
+                    });
+                });
+            });
+        }
+        
+        // Initialiser les boutons de copie
+        document.addEventListener('DOMContentLoaded', setupCopyButtons);
+    </script>
+</body>
+</html>
